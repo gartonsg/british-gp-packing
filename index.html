@@ -28,8 +28,47 @@
 <div class="tabs" id="bagTabs"></div>
 
 <main>
-  <section id="bagsView" class="view active">
+
+  <section id="dashboardView" class="view active">
+    <div class="dashboard-hero">
+      <div>
+        <div class="dash-kicker">🏁 British GP</div>
+        <h2>Race Packing Dashboard</h2>
+        <p id="dashboardSummary">Loading packing status...</p>
+      </div>
+      <div class="dash-score" id="dashboardPercent">0%</div>
+    </div>
+
+    <div class="quick-grid">
+      <button onclick="showView('bagsView')">🎒 Bags</button>
+      <button onclick="showView('searchView')">🔍 Find Item</button>
+      <button onclick="showView('lastMinuteView')">⚠️ Last Minute</button>
+      <button onclick="showView('settingsView')">⚙️ Settings</button>
+    </div>
+
+    <div id="bagProgressCards"></div>
+  </section>
+
+  <section id="bagsView" class="view">
     <div id="bagsContainer"></div>
+  </section>
+
+  <section id="searchView" class="view">
+    <div class="bag-hero">
+      <div class="bag-icon">🔍</div>
+      <div class="bag-title">Find an Item</div>
+      <p class="small">Search results show the exact bag and pocket.</p>
+    </div>
+    <div id="searchResults"></div>
+  </section>
+
+  <section id="lastMinuteView" class="view">
+    <div class="bag-hero warning-card">
+      <div class="bag-icon">⚠️</div>
+      <div class="bag-title">Last-Minute Mode</div>
+      <p class="small">Check these before you leave.</p>
+    </div>
+    <div id="lastMinuteList"></div>
   </section>
 
   <section id="favouritesView" class="view">
@@ -49,15 +88,47 @@
     </div>
     <div id="inventoryList"></div>
   </section>
+
+  <section id="settingsView" class="view">
+    <div class="bag-hero">
+      <div class="bag-icon">⚙️</div>
+      <div class="bag-title">Settings</div>
+      <p class="small">Reset and manage your packing app.</p>
+    </div>
+
+    <div class="settings-card">
+      <button onclick="resetPackedOnly()">✅ Reset Packed Ticks</button>
+      <button onclick="clearFavourites()">⭐ Clear Favourites</button>
+      <button onclick="resetPacking()">🔄 Reset Everything</button>
+    </div>
+  </section>
+
+</main>
+    <div class="bag-hero">
+      <div class="bag-icon">⭐</div>
+      <div class="bag-title">Favourite Items</div>
+      <p class="small">Items you starred for quick access.</p>
+    </div>
+    <div id="favouritesList"></div>
+  </section>
+
+  <section id="inventoryView" class="view">
+    <div class="bag-hero">
+      <div class="bag-icon">📋</div>
+      <div class="bag-title">Full Inventory</div>
+      <p class="small">Everything listed alphabetically.</p>
+    </div>
+    <div id="inventoryList"></div>
+  </section>
 </main>
 
 <footer>
+  <button onclick="showView('dashboardView')">🏁 Home</button>
   <button onclick="showView('bagsView')">🎒 Bags</button>
-  <button onclick="showView('favouritesView')">⭐ Favourites</button>
-  <button onclick="showView('inventoryView')">📋 Inventory</button>
-  <button onclick="resetPacking()">🔄 Reset All</button>
+  <button onclick="showView('searchView')">🔍 Search</button>
+  <button onclick="showView('lastMinuteView')">⚠️ Final</button>
+  <button onclick="showView('settingsView')">⚙️ More</button>
 </footer>
-
 
 <script src="bags.js"></script>
 <script src="app.js"></script>
