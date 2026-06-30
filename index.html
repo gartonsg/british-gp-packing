@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e10600">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>British GP Packing App</title>
+
+<link rel="stylesheet" href="style.css"></head>
+
+<body>
+
+<header>
+  <h1>🏎️ British GP Packing App</h1>
+  <div class="subtitle">Ferrari / Lewis Hamilton inspired offline organiser</div>
+
+  <div class="search">
+    <input id="searchInput" placeholder="Search for an item, bag, or pocket..." />
+  </div>
+
+  <div class="progress-wrap">
+    <div id="progressBar" class="progress"></div>
+  </div>
+  <div id="progressText" class="progress-text">Packing progress loading...</div>
+</header>
+
+<div class="tabs" id="bagTabs"></div>
+
+<main>
+  <section id="bagsView" class="view active">
+    <div id="bagsContainer"></div>
+  </section>
+
+  <section id="favouritesView" class="view">
+    <div class="bag-hero">
+      <div class="bag-icon">⭐</div>
+      <div class="bag-title">Favourite Items</div>
+      <p class="small">Items you starred for quick access.</p>
+    </div>
+    <div id="favouritesList"></div>
+  </section>
+
+  <section id="inventoryView" class="view">
+    <div class="bag-hero">
+      <div class="bag-icon">📋</div>
+      <div class="bag-title">Full Inventory</div>
+      <p class="small">Everything listed alphabetically.</p>
+    </div>
+    <div id="inventoryList"></div>
+  </section>
+</main>
+
+<footer>
+  <button onclick="showView('bagsView')">🎒 Bags</button>
+  <button onclick="showView('favouritesView')">⭐ Favourites</button>
+  <button onclick="showView('inventoryView')">📋 Inventory</button>
+  <button onclick="resetPacking()">🔄 Reset All</button>
+</footer>
+
+
+<script src="bags.js"></script>
+<script src="app.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+</html>

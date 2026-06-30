@@ -1,0 +1,385 @@
+:root {
+  --ferrari-red: #e10600;
+  --dark-red: #670000;
+  --black: #080808;
+  --carbon: #121212;
+  --card: rgba(28, 28, 28, 0.92);
+  --card-soft: rgba(255, 255, 255, 0.06);
+  --gold: #ffd700;
+  --white: #ffffff;
+  --muted: #b9b9b9;
+  --green: #22c55e;
+  --border: rgba(255,255,255,0.12);
+  --shadow: 0 12px 40px rgba(0,0,0,0.45);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--white);
+  background:
+    radial-gradient(circle at top left, rgba(225,6,0,0.5), transparent 30%),
+    linear-gradient(135deg, #050505 0%, #151515 45%, #250000 100%);
+  background-attachment: fixed;
+}
+
+/* App header */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 16px;
+  background:
+    linear-gradient(135deg, rgba(225,6,0,0.95), rgba(55,0,0,0.95)),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255,255,255,0.04) 0,
+      rgba(255,255,255,0.04) 2px,
+      transparent 2px,
+      transparent 8px
+    );
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+h1 {
+  margin: 0;
+  font-size: 23px;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  margin-top: 4px;
+  color: #ffe7e7;
+  font-size: 13px;
+}
+
+/* Search */
+
+.search {
+  margin-top: 14px;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 18px;
+  background: rgba(255,255,255,0.96);
+  color: #111;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus {
+  box-shadow: 0 0 0 3px rgba(255,215,0,0.35);
+}
+
+/* Progress */
+
+.progress-wrap {
+  margin-top: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(0,0,0,0.45);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.14);
+}
+
+.progress {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), #fff1a3);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.progress-text {
+  margin-top: 7px;
+  font-size: 13px;
+  color: #fff0f0;
+}
+
+/* Bag tabs */
+
+.tabs {
+  position: sticky;
+  top: 151px;
+  z-index: 45;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 12px;
+  background: rgba(10,10,10,0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg, #252525, #141414);
+  color: var(--white);
+  padding: 10px 15px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+}
+
+.tab.active {
+  background: linear-gradient(135deg, var(--ferrari-red), var(--dark-red));
+  border-color: rgba(255,255,255,0.32);
+}
+
+/* Layout */
+
+main {
+  padding: 14px;
+  padding-bottom: 90px;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.bag {
+  display: none;
+  animation: slideIn 0.25s ease;
+}
+
+.bag.active {
+  display: block;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Hero cards */
+
+.bag-hero {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 14px;
+  padding: 20px;
+  border-radius: 28px;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)),
+    linear-gradient(135deg, #232323, #090909);
+  box-shadow: var(--shadow);
+}
+
+.bag-hero::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -30%;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(225,6,0,0.5), transparent 65%);
+  pointer-events: none;
+}
+
+.bag-icon {
+  font-size: 52px;
+  filter: drop-shadow(0 8px 15px rgba(0,0,0,0.45));
+  animation: floatBag 3s ease-in-out infinite;
+}
+
+@keyframes floatBag {
+  0%, 100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1deg);
+  }
+}
+
+.bag-title {
+  margin: 10px 0 4px;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Pockets */
+
+.pocket {
+  margin-bottom: 12px;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+}
+
+.pocket-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  cursor: pointer;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+}
+
+.pocket-head strong {
+  font-size: 15px;
+}
+
+.pocket-head span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pocket-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.38s ease;
+}
+
+.pocket.open .pocket-content {
+  max-height: 2500px;
+}
+
+/* Items */
+
+ul {
+  margin: 0;
+  padding: 8px 14px 14px;
+}
+
+li {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 4px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+}
+
+li:last-child {
+  border-bottom: none;
+}
+
+li input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--ferrari-red);
+}
+
+.item-name {
+  flex: 1;
+  line-height: 1.25;
+}
+
+.location {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.star {
+  cursor: pointer;
+  font-size: 21px;
+  width: 26px;
+  text-align: center;
+}
+
+.match {
+  background: rgba(255,215,0,0.18);
+  outline: 1px solid rgba(255,215,0,0.35);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Footer navigation */
+
+footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  padding: 9px 10px 10px;
+  background: rgba(8,8,8,0.94);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+}
+
+footer button {
+  flex: 1;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--white);
+  padding: 8px 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+footer button:hover,
+footer button:focus {
+  background: rgba(255,255,255,0.08);
+}
+
+/* Desktop polish */
+
+@media (min-width: 720px) {
+  body {
+    max-width: 720px;
+    margin: 0 auto;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+
+  .tabs {
+    top: 151px;
+  }
+}
